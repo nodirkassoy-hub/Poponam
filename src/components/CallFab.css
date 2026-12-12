@@ -1,0 +1,146 @@
+/* ============================================================
+   Floating call button — right edge, always visible
+   Animatsiya faqat GPU-friendly xossalarda (transform/opacity)
+   ============================================================ */
+
+.cfab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 95;
+
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, var(--blue-400), var(--blue-600) 62%, var(--blue-700));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 28px -10px rgba(10, 132, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease-out), box-shadow 0.24s var(--ease),
+    opacity 0.2s var(--ease);
+  animation: cfabFloat 6s var(--ease) infinite;
+  will-change: transform;
+}
+
+.cfab svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1px rgba(0, 30, 80, 0.35));
+}
+
+/* Yumshoq pulslovchi nur */
+.cfab__pulse,
+.cfab__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cfab__pulse {
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.55), transparent 70%);
+  animation: cfabPulse 2.8s var(--ease-out) infinite;
+}
+
+.cfab__ring {
+  border: 1.5px solid rgba(124, 196, 255, 0.55);
+  animation: cfabRipple 2.8s var(--ease-out) infinite;
+}
+
+@keyframes cfabPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes cfabRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Juda sekin "nafas olish" — bezovta qilmaydi */
+@keyframes cfabFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cfab:hover {
+  box-shadow: 0 16px 36px -8px rgba(10, 132, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  animation-play-state: paused;
+}
+
+.cfab:active {
+  transform: scale(0.94);
+}
+
+.cfab.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 640px) {
+  .cfab {
+    width: 54px;
+    height: 54px;
+    right: max(14px, env(safe-area-inset-right));
+    /* pastdagi mobil panel (mbar) ustida turadi */
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .cfab svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Modal ochilganda mobil panel yo'q — tugma pastga tushadi */
+@media (max-width: 640px) {
+  .cfab.is-hidden {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfab,
+  .cfab__pulse,
+  .cfab__ring {
+    animation: none;
+  }
+  .cfab__pulse {
+    opacity: 0.4;
+  }
+  .cfab__ring {
+    display: none;
+  }
+}

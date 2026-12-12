@@ -1,3 +1,4 @@
+/* Mobil pastki panel — engil, blur minimal */
 .mbar {
   position: fixed;
   left: 10px;
@@ -7,59 +8,41 @@
   display: none;
   align-items: center;
   gap: 7px;
-  padding: 7px;
+  padding: 6px;
   border-radius: var(--radius-pill);
   background: var(--glass-strong);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  backdrop-filter: blur(24px) saturate(185%);
   border: 1px solid var(--glass-brd-strong);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(140%);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.22s var(--ease), transform 0.28s var(--ease-out);
+}
+
+.mbar.is-hidden {
   opacity: 0;
-  transition: transform 0.4s var(--ease-out), opacity 0.3s var(--ease);
   pointer-events: none;
+  transform: translateY(130%);
 }
 
-.mbar.is-visible {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mbar__call,
-.mbar__order {
+.mbar__order,
+.mbar__call {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   height: 44px;
   border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
+  overflow: hidden;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--t-fast) var(--ease);
+  transition: transform 0.16s var(--ease);
 }
 
-.mbar__call:active,
 .mbar__order:active,
+.mbar__call:active,
 .mbar__icon:active {
   transform: scale(0.96);
-}
-
-.mbar__call {
-  flex: 1;
-  min-width: 0;
-  padding-inline: 12px;
-  color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--glass-brd);
-}
-
-.mbar__call span {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .mbar__order {
@@ -68,35 +51,49 @@
   padding-inline: 12px;
   color: #fff;
   background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
-  box-shadow: 0 8px 22px -8px var(--blue-glow);
-  overflow: hidden;
+  box-shadow: 0 8px 20px -9px var(--blue-glow);
   text-overflow: ellipsis;
 }
 
-.mbar__icon {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--text-2);
+.mbar__call {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding-inline: 10px;
+  color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--glass-brd);
+  line-height: 1.15;
+}
+
+.mbar__handle {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  letter-spacing: 0.02em;
+}
+
+/* Qo'ng'iroq FAB uchun joy: o'ng tomonda 62px bo'sh qoldiriladi */
+.mbar__icon {
+  display: none;
 }
 
 @media (max-width: 640px) {
   .mbar {
     display: flex;
+    /* CallFab bilan ustma-ust tushmasin */
+    margin-right: 58px;
+  }
+  .cfab ~ .mbar,
+  body:has(.cfab) .mbar {
+    margin-right: 58px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mbar {
-    transition: opacity 0.2s linear;
+    transition: opacity 0.15s linear;
     transform: none;
-  }
-  .mbar:not(.is-visible) {
-    display: none;
   }
 }

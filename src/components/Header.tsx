@@ -3,28 +3,19 @@ import { useApp } from '../app/AppContext'
 import { LANGS, type Lang } from '../i18n/translations'
 import { CONTACT } from '../data/products'
 import Logo from './Logo'
-import {
-  IconClose,
-  IconGlobe,
-  IconMenu,
-  IconMoon,
-  IconPhone,
-  IconSearch,
-  IconSun,
-} from './icons'
+import { IconClose, IconGlobe, IconMenu, IconMoon, IconPhone, IconSun } from './icons'
 import './Header.css'
 
 const NAV = [
   { id: 'home', key: 'nav.home' },
   { id: 'products', key: 'nav.products' },
-  { id: 'experience', key: 'nav.experience' },
   { id: 'production', key: 'nav.production' },
   { id: 'about', key: 'nav.about' },
   { id: 'contact', key: 'nav.contact' },
 ]
 
 export default function Header() {
-  const { t, lang, setLang, theme, toggleTheme, openSearch, openOrder } = useApp()
+  const { t, lang, setLang, theme, toggleTheme, openOrder } = useApp()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
@@ -122,16 +113,6 @@ export default function Header() {
           </nav>
 
           <div className="hdr__actions">
-            <button
-              type="button"
-              className="icon-btn hdr__act"
-              onClick={openSearch}
-              aria-label={t('nav.search')}
-              title={`${t('nav.search')} (Ctrl+K)`}
-            >
-              <IconSearch />
-            </button>
-
             <div className="hdr__lang" ref={langRef}>
               <button
                 type="button"

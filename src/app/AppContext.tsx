@@ -26,26 +26,19 @@ interface AppState {
   lang: Lang
   setLang: (l: Lang) => void
   t: (key: string) => string
-  units: { density: string; thickness: string }
+  units: { density: string; thickness: string; piece: string; kg: string }
   densityLabel: (d: number) => string
   thicknessLabel: (t: number) => string
 
   theme: Theme
   toggleTheme: () => void
 
-  searchOpen: boolean
-  openSearch: () => void
-  closeSearch: () => void
-
   orderOpen: boolean
+  /** har ochilganda oshadi — forma holatini toza boshlash uchun */
+  orderSeq: number
   orderPrefill: OrderPrefill
   openOrder: (prefill?: Partial<OrderPrefill>) => void
   closeOrder: () => void
-
-  detailId: ProductCategoryId | null
-  openDetail: (id: ProductCategoryId, prefill?: Partial<OrderPrefill>) => void
-  closeDetail: () => void
-  detailPrefill: OrderPrefill
 }
 
 const Ctx = createContext<AppState | null>(null)
@@ -70,14 +63,19 @@ function readLang(): Lang {
   return 'uz'
 }
 
+function normalizeDensity(d: number) {
+  return DENSITY_OPTIONS.includes(d) ? d : 15
+}
+function normalizeThickness(t: number) {
+  return THICKNESS_OPTIONS.includes(t) ? t : 20
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(readLang)
   const [theme, setTheme] = useState<Theme>(readTheme)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [orderOpen, setOrderOpen] = useState(false)
   const [orderPrefill, setOrderPrefill] = useState<OrderPrefill>(DEFAULT_PREFILL)
-  const [detailId, setDetailId] = useState<ProductCategoryId | null>(null)
-  const [detailPrefill, setDetailPrefill] = useState<OrderPrefill>(DEFAULT_PREFILL)
+  const [orderSeq, setOrderSeq] = useState(0)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -90,10 +88,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem('penaplast-lang', lang)
   }, [lang])
 
-  // Scroll lock when any overlay is open
-  const anyOverlay = searchOpen || orderOpen || detailId !== null
+  // Modal ochiq bo'lganda sahifa scroll qulfi
   useEffect(() => {
-    if (!anyOverlay) return
+    if (!orderOpen) return
     const prev = document.body.style.overflow
     const prevPad = document.body.style.paddingRight
     const sbw = window.innerWidth - document.documentElement.clientWidth
@@ -103,7 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       document.body.style.overflow = prev
       document.body.style.paddingRight = prevPad
     }
-  }, [anyOverlay])
+  }, [orderOpen])
 
   const t = useCallback(
     (key: string) => DICTS[lang][key] ?? DICTS.uz[key] ?? key,
@@ -112,53 +109,62 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const units = UNITS[lang]
 
+  const densityLabel = useCallback((d: number) => `${d} ${units.density}`, [units.density])
+  const thicknessLabel = useCallback(
+    (th: number) => `${th} ${units.thickness}`,
+    [units.thickness],
+  )
+
+  const toggleTheme = useCallback(
+    () => setTheme((p) => (p === 'dark' ? 'light' : 'dark')),
+    [],
+  )
+
+  const openOrder = useCallback((prefill?: Partial<OrderPrefill>) => {
+    setOrderPrefill((prev) => ({
+      productId: prefill?.productId ?? prev.productId,
+      density: normalizeDensity(prefill?.density ?? prev.density),
+      thickness: normalizeThickness(prefill?.thickness ?? prev.thickness),
+    }))
+    setOrderSeq((n) => n + 1)
+    setOrderOpen(true)
+  }, [])
+
+  const closeOrder = useCallback(() => setOrderOpen(false), [])
+
   const value = useMemo<AppState>(
     () => ({
       lang,
       setLang: setLangState,
       t,
       units,
-      densityLabel: (d: number) => `${d} ${units.density}`,
-      thicknessLabel: (th: number) => `${th} ${units.thickness}`,
+      densityLabel,
+      thicknessLabel,
       theme,
-      toggleTheme: () => setTheme((p) => (p === 'dark' ? 'light' : 'dark')),
-      searchOpen,
-      openSearch: () => setSearchOpen(true),
-      closeSearch: () => setSearchOpen(false),
+      toggleTheme,
       orderOpen,
+      orderSeq,
       orderPrefill,
-      openOrder: (prefill) => {
-        setOrderPrefill((prev) => ({
-          productId: prefill?.productId ?? prev.productId,
-          density: normalizeDensity(prefill?.density ?? prev.density),
-          thickness: normalizeThickness(prefill?.thickness ?? prev.thickness),
-        }))
-        setOrderOpen(true)
-      },
-      closeOrder: () => setOrderOpen(false),
-      detailId,
-      detailPrefill,
-      openDetail: (id, prefill) => {
-        setDetailPrefill((prev) => ({
-          productId: id,
-          density: normalizeDensity(prefill?.density ?? prev.density),
-          thickness: normalizeThickness(prefill?.thickness ?? prev.thickness),
-        }))
-        setDetailId(id)
-      },
-      closeDetail: () => setDetailId(null),
+      openOrder,
+      closeOrder,
     }),
-    [lang, t, units, theme, searchOpen, orderOpen, orderPrefill, detailId, detailPrefill],
+    [
+      lang,
+      t,
+      units,
+      densityLabel,
+      thicknessLabel,
+      theme,
+      toggleTheme,
+      orderOpen,
+      orderSeq,
+      orderPrefill,
+      openOrder,
+      closeOrder,
+    ],
   )
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
-}
-
-function normalizeDensity(d: number) {
-  return DENSITY_OPTIONS.includes(d) ? d : DENSITY_OPTIONS[0]
-}
-function normalizeThickness(t: number) {
-  return THICKNESS_OPTIONS.includes(t) ? t : THICKNESS_OPTIONS[0]
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

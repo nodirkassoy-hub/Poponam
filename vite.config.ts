@@ -18,11 +18,13 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
+    // 3D (three.js) olib tashlandi — endi faqat react chunk ajratiladi
     rollupOptions: {
       output: {
         manualChunks(id: string) {
-          if (id.includes('node_modules/three')) return 'three'
-          if (id.includes('node_modules/react')) return 'react'
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+            return 'react'
+          }
           return undefined
         },
       },

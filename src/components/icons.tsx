@@ -14,13 +14,6 @@ const base = (size: number) => ({
   strokeLinejoin: 'round' as const,
 })
 
-export const IconSearch = ({ size = 18, className }: IconProps) => (
-  <svg {...base(size)} className={className} aria-hidden="true">
-    <circle cx="11" cy="11" r="7.2" />
-    <path d="m20.5 20.5-4.2-4.2" />
-  </svg>
-)
-
 export const IconSun = ({ size = 18, className }: IconProps) => (
   <svg {...base(size)} className={className} aria-hidden="true">
     <circle cx="12" cy="12" r="4.2" />
@@ -151,10 +144,3 @@ export const IconCheck = ({ size = 18, className }: IconProps) => (
   </svg>
 )
 
-export const IconSliders = ({ size = 18, className }: IconProps) => (
-  <svg {...base(size)} className={className} aria-hidden="true">
-    <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-    <circle cx="16" cy="7" r="2.1" />
-    <circle cx="10" cy="17" r="2.1" />
-  </svg>
-)

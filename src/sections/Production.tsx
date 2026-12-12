@@ -15,9 +15,7 @@ export default function Production() {
 
   return (
     <section id="production" className="section prd">
-      <div className="prd__bg" aria-hidden="true">
-        <img src="/images/factory-hall.jpg" alt="" loading="lazy" decoding="async" />
-      </div>
+      <div className="prd__bg" aria-hidden="true" />
       <div className="prd__veil" aria-hidden="true" />
 
       <div className="container prd__inner">
@@ -47,14 +45,26 @@ export default function Production() {
 
           <div className="prd__media" data-reveal="right">
             <figure className="prd__shot card">
-              <img
-                src="/images/production-line.jpg"
-                alt={t('prod.s4')}
-                loading="lazy"
-                decoding="async"
-                width={1000}
-                height={667}
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/images/production-line-480.avif 480w, /images/production-line-960.avif 960w"
+                  sizes="(max-width: 900px) 92vw, 460px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/images/production-line-480.webp 480w, /images/production-line-960.webp 960w"
+                  sizes="(max-width: 900px) 92vw, 460px"
+                />
+                <img
+                  src="/images/production-line-960.webp"
+                  alt={t('prod.s4')}
+                  loading="lazy"
+                  decoding="async"
+                  width={960}
+                  height={640}
+                />
+              </picture>
               <figcaption>
                 <span className="prd__shotnum">04</span>
                 {t('prod.s4')}
@@ -62,14 +72,26 @@ export default function Production() {
             </figure>
 
             <figure className="prd__shot card">
-              <img
-                src="/images/hero-factory.jpg"
-                alt={t('prod.s3')}
-                loading="lazy"
-                decoding="async"
-                width={1000}
-                height={667}
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/images/factory-hall-480.avif 480w, /images/factory-hall-960.avif 960w"
+                  sizes="(max-width: 900px) 92vw, 460px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/images/factory-hall-480.webp 480w, /images/factory-hall-960.webp 960w"
+                  sizes="(max-width: 900px) 92vw, 460px"
+                />
+                <img
+                  src="/images/factory-hall-960.webp"
+                  alt={t('prod.s3')}
+                  loading="lazy"
+                  decoding="async"
+                  width={960}
+                  height={640}
+                />
+              </picture>
               <figcaption>
                 <span className="prd__shotnum">03</span>
                 {t('prod.s3')}

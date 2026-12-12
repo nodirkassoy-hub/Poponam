@@ -3,6 +3,7 @@
 EPS penaplast ishlab chiqarish zavodining rasmiy veb-sayti.
 
 **Tel:** [+998 99 513 22 22](tel:+998995132222)
+**Telegram (buyurtmalar):** [@plastcityuz](https://t.me/plastcityuz)
 
 ---
 
@@ -17,80 +18,63 @@ npm run preview
 
 ## Texnologiyalar
 
-- **React 19 + TypeScript + Vite**
-- **three.js** — ultra-realistik EPS blok 3D ko'rgichi (kerak bo'lganda lazy-load qilinadi)
-- Sof CSS dizayn tizimi — liquid glass, soft UI, dark/light mavzu
+- **React 19 + TypeScript + Vite** (3D kutubxonalar yo'q — yengil va tez)
+- Sof CSS dizayn tizimi — dark/light mavzu, mobil-first
+- Rasm: AVIF + WebP, 480/960 px variantlari (lazy-load, o'lchamlari belgilangan)
 
 ---
 
-## Tez-tez tahrirlanadigan joylar
+## Narxlar va zichliklar
 
-### 1. Narxlar va zichliklar
-
-`src/data/products.ts` → `DENSITY_PRICES`
+`src/data/products.ts` — narxlarning **yagona manbasi**.
 
 ```ts
-export const DENSITY_PRICES: Record<number, number> = {
-  7: 32,  10: 40, 12: 50, 14: 62,
-  15: 67, 16: 71, 18: 79, 20: 87,
+// 1 DONA blok (1000 × 2000 mm) narxi, zichlikka qarab
+export const DENSITY_PRICES = {
+  7: 32, 10: 40, 12: 50, 15: 67, 18: 79,
 }
+
+// Maydalangan penaplast: 1 KG narxi
+export const CRUSHED_PRICE_PER_KG = 1
 ```
 
-Narxni o'zgartirish uchun faqat shu obyektni tahrirlang — kartalar, filtr,
-qidiruv, mahsulot sahifasi va buyurtma formasi avtomatik yangilanadi.
+**Muhim qoidalar:**
 
-### 2. Qalinliklar
+- Bu narxlar **dona / kg** uchun. m³ ga ko'paytirilmaydi.
+- Qora (grafit) penaplast narxi oq bilan bir xil.
+- Zichliklar ro'yxati: `DENSITY_OPTIONS = [7, 10, 12, 15, 18, 24]`.
+  `DENSITY_PRICES` da yo'q zichlik (hozircha **24**) uchun sayt
+  **narx ko'rsatmaydi** — "narx so'rov bo'yicha" chiqadi va Telegramga ham
+  shu yoziladi. Narx tasdiqlangach, `DENSITY_PRICES` ga qo'shing — hammasi
+  (kartalar, forma, Telegram xabari) avtomatik yangilanadi.
+- Qalinlik narxga ta'sir qilmaydi (faqat spetsifikatsiya).
 
-`src/data/products.ts` → `THICKNESS_OPTIONS` (maksimal `MAX_THICKNESS_CM = 60`).
+## Buyurtma → Telegram
 
-### 3. Aloqa ma'lumotlari
+Sayt backend'siz ishlaydi: `SO‘ROV YUBORISH` bosilganda Telegram
+`@plastcityuz` suhbati ochiladi va xabar matni oldindan to'ldiriladi
+(foydalanuvchi faqat **Send** tugmasini bosadi). Yuborilgani haqida yolg'on
+"muvaffaqiyatli" xabari ko'rsatilmaydi.
 
-`src/data/products.ts` → `CONTACT`.
-
-`email`, `telegram` va manzil hozircha **placeholder** — haqiqiy ma'lumot bilan
-almashtiring. Xarita uchun `CONTACT.mapEmbedUrl` ga embed havolasini qo'ying,
-shunda placeholder o'rniga haqiqiy xarita ko'rsatiladi.
-
-### 4. Tarjimalar
-
-`src/i18n/translations.ts` — `uz`, `ru`, `en` (uchalasida ham bir xil kalitlar).
+Xabar shakli: `src/lib/telegram.ts` → `buildOrderMessage()`.
+Telegram username: `CONTACT.telegramUsername` (products.ts).
 
 ---
 
-## Buyurtma formasini backendga ulash
+## Boshqa tahrirlanadigan joylar
 
-Hozircha **backend yo'q**: so'rov faqat brauzerda (`localStorage`) saqlanadi va
-foydalanuvchiga zavodga yuborilgani haqida yolg'on ma'lumot berilmaydi.
+| Nima | Fayl |
+| --- | --- |
+| Kontakt (telefon, Telegram, email) | `src/data/products.ts` → `CONTACT` |
+| Qalinliklar ro'yxati, maks. 60 sm | `src/data/products.ts` → `THICKNESS_OPTIONS`, `MAX_THICKNESS_CM` |
+| Mahsulot matnlari (uz/ru/en) | `src/i18n/translations.ts` |
+| Ranglar, mavzu | `src/styles/index.css` |
+| Suzuvchi qo'ng'iroq tugmasi | `src/components/CallFab.tsx` + `.css` |
 
-Telegram bot / API / CRM ulash uchun `src/lib/submitOrder.ts`:
+Rasmlarni almashtirsangiz: `public/images/<nom>-480.webp|avif` va
+`<nom>-960.webp|avif` variantlarini yarating (masalan ImageMagick bilan):
 
-1. `HAS_BACKEND = true` qiling.
-2. `.env` faylga endpoint qo'shing:
-   ```
-   VITE_ORDER_ENDPOINT=https://api.example.com/orders
-   ```
-3. Kerak bo'lsa `sendToBackend()` ichidagi so'rovni moslashtiring.
-
-Qolgan kodni o'zgartirish shart emas — forma, validatsiya va muvaffaqiyat
-holati o'zi ishlaydi.
-
----
-
-## Tuzilma
-
+```bash
+convert src.jpg -resize 480x -strip -quality 74 out-480.webp
+convert src.jpg -resize 960x -strip -quality 74 out-960.webp
 ```
-src/
-  app/AppContext.tsx      # til, mavzu, modal holatlari
-  data/products.ts        # NARX, ZICHLIK, QALINLIK, ALOQA (tahrirlanadi)
-  i18n/translations.ts    # uz / ru / en
-  lib/submitOrder.ts      # buyurtma yuborish qatlami
-  three/                  # 3D EPS blok (material + sahna)
-  components/             # header, modal, qidiruv, karta, 3D ko'rgich
-  sections/               # hero, mahsulotlar, 3D, ishlab chiqarish, aloqa…
-public/images/            # mahsulot va zavod rasmlari
-```
-
-## Rasmlar
-
-`public/images/` ichidagi fayl nomini saqlagan holda rasmni almashtirsangiz,
-sayt avtomatik yangi rasmni ishlatadi.

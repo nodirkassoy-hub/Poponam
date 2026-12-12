@@ -11,8 +11,6 @@
   position: absolute;
   inset: 0;
   background: var(--scrim);
-  -webkit-backdrop-filter: blur(9px) saturate(120%);
-  backdrop-filter: blur(9px) saturate(120%);
   animation: scrimIn 0.28s var(--ease) both;
 }
 
@@ -29,8 +27,6 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
   background: var(--glass-strong);
-  -webkit-backdrop-filter: blur(30px) saturate(190%);
-  backdrop-filter: blur(30px) saturate(190%);
   border: 1px solid var(--glass-brd-strong);
   box-shadow: var(--shadow-lg);
   animation: modalIn 0.36s var(--ease-out) both;
@@ -42,6 +38,10 @@
   max-width: 560px;
 }
 
+.modal__panel {
+  background: var(--surface-solid);
+}
+
 .modal__panel--lg {
   max-width: 1080px;
 }
@@ -49,8 +49,7 @@
 @keyframes modalIn {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.965);
-    filter: blur(8px);
+    transform: translateY(14px) scale(0.975);
   }
 }
 

@@ -21,18 +21,12 @@ export function useReveal() {
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
     )
 
-    const observeAll = () => {
-      document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => io.observe(el))
-    }
-    observeAll()
+    // Bo'limlar statik — bir marta kuzatamiz (MutationObserver kerak emas)
+    document
+      .querySelectorAll('[data-reveal]:not(.is-visible)')
+      .forEach((el) => io.observe(el))
 
-    const mo = new MutationObserver(observeAll)
-    mo.observe(document.body, { childList: true, subtree: true })
-
-    return () => {
-      io.disconnect()
-      mo.disconnect()
-    }
+    return () => io.disconnect()
   }, [])
 }
 
