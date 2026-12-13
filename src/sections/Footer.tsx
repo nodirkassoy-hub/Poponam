@@ -1,4 +1,5 @@
 import { useApp } from '../app/AppContext'
+import BrandMark from '../components/BrandMark'
 import Logo from '../components/Logo'
 import { CONTACT, PRODUCTS } from '../data/products'
 import { IconMail, IconPhone, IconTelegram } from '../components/icons'
@@ -90,8 +91,11 @@ export default function Footer() {
         <div className="divider-glow" />
 
         <div className="ftr__bottom">
-          <p>
-            © {year} PENAPLAST ZAVODI. {t('footer.rights')}
+          <p className="ftr__copy">
+            <span className="ftr__minimark" aria-hidden="true">
+              <BrandMark size={34} />
+            </span>
+            © {year} PLAST CITY · PENAPLAST. {t('footer.rights')}
           </p>
           <a href={CONTACT.phoneHref} className="ftr__cta">
             <IconPhone size={14} />

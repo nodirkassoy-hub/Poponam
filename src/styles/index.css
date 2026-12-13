@@ -14,6 +14,11 @@
   --blue-700: #0050b4;
   --blue-glow: rgba(10, 132, 255, 0.45);
 
+  /* Brend: PLAST CITY logotipi */
+  --brand-green: #4cb324;
+  --brand-green-soft: rgba(76, 179, 36, 0.14);
+  --brand-green-text: #4cb324;
+
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 22px;
