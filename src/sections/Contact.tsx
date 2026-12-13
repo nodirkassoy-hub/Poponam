@@ -4,7 +4,7 @@ import { IconMail, IconPhone, IconPin, IconTelegram } from '../components/icons'
 import './Contact.css'
 
 export default function Contact() {
-  const { t, openOrder } = useApp()
+  const { t } = useApp()
 
   return (
     <section id="contact" className="section cnt">
@@ -77,14 +77,14 @@ export default function Contact() {
               </span>
             </div>
 
-            <button
-              type="button"
+            <a
+              href={CONTACT.phoneHref}
               className="btn btn--primary btn--lg btn--block cnt__order"
-              onClick={() => openOrder()}
               data-reveal
             >
-              {t('btn.order')}
-            </button>
+              <IconPhone size={17} />
+              {CONTACT.phone}
+            </a>
           </div>
 
           {/* Xarita joyi — keyinchalik haqiqiy lokatsiya ulanadi */}

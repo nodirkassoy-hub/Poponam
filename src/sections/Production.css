@@ -7,195 +7,162 @@
 .prd__bg {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse 60% 60% at 85% 12%, rgba(10, 132, 255, 0.1), transparent 70%),
-    linear-gradient(180deg, var(--bg-2), var(--bg));
-  pointer-events: none;
-}
-
-.prd__veil {
-  position: absolute;
-  inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to right, var(--bg) 8%, rgba(5, 6, 8, 0.9) 48%, rgba(5, 6, 8, 0.72) 100%),
-    linear-gradient(to bottom, var(--bg), transparent 22%, transparent 78%, var(--bg));
-}
-
-[data-theme='light'] .prd__veil {
-  background:
-    linear-gradient(to right, var(--bg) 6%, rgba(245, 247, 250, 0.94) 46%, rgba(245, 247, 250, 0.84) 100%),
-    linear-gradient(to bottom, var(--bg), transparent 22%, transparent 78%, var(--bg));
+    radial-gradient(ellipse 60% 55% at 85% 8%, rgba(10, 132, 255, 0.1), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 6% 92%, rgba(0, 80, 180, 0.08), transparent 72%),
+    linear-gradient(180deg, var(--bg), var(--bg-2) 48%, var(--bg));
+  pointer-events: none;
 }
 
 .prd__inner {
   position: relative;
 }
 
-.prd__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
-  gap: clamp(20px, 3vw, 40px);
-  align-items: start;
-}
-
-/* ---- Steps ---- */
+/* ---- 6 qadam: 3 ustunli izchil to'r, ketma-ketlik 01 → 06 ---- */
 .prd__steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
   counter-reset: step;
 }
 
 .prd__step {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 18px;
-  border-radius: var(--radius);
-}
-
-.prd__num {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--accent-text);
-  background: var(--accent-soft);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   border: 1px solid var(--glass-brd);
-  font-variant-numeric: tabular-nums;
-  transition: all var(--t) var(--ease);
+  transition: transform var(--t) var(--ease-out), border-color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease-out);
 }
 
-.prd__step:hover .prd__num {
-  color: #fff;
-  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
-  border-color: transparent;
-  box-shadow: 0 8px 20px -8px var(--blue-glow);
-}
-
-.prd__text {
-  min-width: 0;
-}
-
-.prd__steptitle {
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  margin-bottom: 5px;
-}
-
-.prd__stepdesc {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-2);
-}
-
-/* ---- Media ---- */
-.prd__media {
-  display: grid;
-  gap: 12px;
-  position: sticky;
-  top: calc(var(--header-h) + 22px);
+.prd__step:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-brd-strong);
+  box-shadow: var(--shadow);
 }
 
 .prd__shot {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
   margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.prd__shot picture,
+.prd__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .prd__shot img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: transform 0.8s var(--ease-out);
+  transition: transform 0.6s var(--ease-out);
 }
 
-.prd__shot:hover img {
-  transform: scale(1.05);
+.prd__step:hover .prd__shot img {
+  transform: scale(1.04);
 }
 
-.prd__shot figcaption {
+/* Raqam — oq fonda aniq o'qiladi (oq karta uslubida) */
+.prd__num {
   position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 26px 16px 14px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(to top, rgba(4, 6, 10, 0.92), transparent);
-}
-
-.prd__shotnum {
+  left: 12px;
+  bottom: 12px;
+  min-width: 34px;
+  height: 26px;
+  padding-inline: 8px;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #050608;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
   font-variant-numeric: tabular-nums;
+}
+
+.prd__text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 16px 17px;
+  min-width: 0;
+}
+
+.prd__steptitle {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.prd__stepdesc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
 /* ============ Responsive ============ */
 @media (max-width: 1000px) {
-  .prd__layout {
-    grid-template-columns: 1fr;
-  }
-  .prd__media {
-    position: static;
-    grid-template-columns: 1fr 1fr;
+  .prd__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 620px) {
   .prd__steps {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .prd__step {
-    padding: 15px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
+  /* Mobilda: kichik rasm chapda, matn o'ngda — ro'yxat kabi ixcham */
+  .prd__step {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .prd__shot {
+    flex: none;
+    width: 112px;
+    aspect-ratio: 1;
+    border-bottom: 0;
+    border-right: 1px solid var(--hairline);
+  }
   .prd__num {
-    width: 38px;
-    height: 38px;
-    font-size: 13px;
+    left: 8px;
+    bottom: 8px;
+    min-width: 28px;
+    height: 22px;
+    font-size: 10px;
+  }
+  .prd__text {
+    padding: 12px 14px;
+    justify-content: center;
   }
   .prd__steptitle {
-    font-size: 15px;
+    font-size: 14px;
   }
   .prd__stepdesc {
-    font-size: 12.5px;
+    font-size: 12px;
+    line-height: 1.5;
   }
-  .prd__media {
-    grid-template-columns: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prd__step,
+  .prd__shot img {
+    transition: none;
   }
-  .prd__veil {
-    background:
-      linear-gradient(to bottom, var(--bg) 2%, rgba(5, 6, 8, 0.93) 25%, rgba(5, 6, 8, 0.93) 75%, var(--bg));
+  .prd__step:hover {
+    transform: none;
   }
-  [data-theme='light'] .prd__veil {
-    background: linear-gradient(
-      to bottom,
-      var(--bg) 2%,
-      rgba(245, 247, 250, 0.95) 25%,
-      rgba(245, 247, 250, 0.95) 75%,
-      var(--bg)
-    );
+  .prd__step:hover .prd__shot img {
+    transform: none;
   }
 }

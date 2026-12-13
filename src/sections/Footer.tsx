@@ -13,7 +13,7 @@ const NAV = [
 ]
 
 export default function Footer() {
-  const { t, openOrder } = useApp()
+  const { t } = useApp()
   const year = new Date().getFullYear()
 
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -60,7 +60,7 @@ export default function Footer() {
                 key={p.id}
                 type="button"
                 className="ftr__link"
-                onClick={() => openOrder({ productId: p.id })}
+                onClick={() => go('products')}
               >
                 {t(p.nameKey)}
               </button>

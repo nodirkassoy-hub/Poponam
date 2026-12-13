@@ -1,4 +1,4 @@
-/* Mobil pastki panel — engil, blur minimal */
+/* Mobil pastki panel — qo'ng'iroq + Telegram. Buyurtma tugmasi yo'q. */
 .mbar {
   position: fixed;
   left: 10px;
@@ -6,13 +6,13 @@
   bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 90;
   display: none;
-  align-items: center;
-  gap: 7px;
-  padding: 6px;
+  align-items: stretch;
+  gap: 8px;
+  padding: 7px;
   border-radius: var(--radius-pill);
   background: var(--glass-strong);
   border: 1px solid var(--glass-brd-strong);
-  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.75);
   transition: opacity 0.22s var(--ease), transform 0.28s var(--ease-out);
 }
 
@@ -22,72 +22,111 @@
   transform: translateY(130%);
 }
 
-.mbar__order,
-.mbar__call {
+.mbar__call,
+.mbar__tg {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 44px;
+  height: 48px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.16s var(--ease);
 }
 
-.mbar__order:active,
 .mbar__call:active,
-.mbar__icon:active {
-  transform: scale(0.96);
+.mbar__tg:active {
+  transform: scale(0.97);
 }
 
-.mbar__order {
-  flex: 1.15;
+/* ---- Asosiy: qo'ng'iroq ---- */
+.mbar__call {
+  flex: 1.35;
   min-width: 0;
-  padding-inline: 12px;
+  gap: 9px;
+  padding: 0 14px 0 6px;
   color: #fff;
   background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
-  box-shadow: 0 8px 20px -9px var(--blue-glow);
+  box-shadow: 0 10px 24px -12px var(--blue-glow);
+}
+
+.mbar__callicon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mbar__calltext {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.mbar__label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+.mbar__num {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.mbar__call {
+/* ---- Ikkilamchi: Telegram ---- */
+.mbar__tg {
   flex: 1;
   min-width: 0;
   flex-direction: column;
-  gap: 0;
-  padding-inline: 10px;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1px;
+  padding-inline: 14px;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--glass-brd);
   line-height: 1.15;
 }
 
-.mbar__handle {
-  font-size: 9.5px;
-  font-weight: 600;
-  color: var(--accent-text);
+.mbar__tgname {
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-/* Qo'ng'iroq FAB uchun joy: o'ng tomonda 62px bo'sh qoldiriladi */
-.mbar__icon {
-  display: none;
+.mbar__handle {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 @media (max-width: 640px) {
   .mbar {
     display: flex;
-    /* CallFab bilan ustma-ust tushmasin */
-    margin-right: 58px;
+    /* suzuvchi qo'ng'iroq tugmasi bilan ustma-ust tushmasin */
+    right: calc(78px + env(safe-area-inset-right));
   }
-  .cfab ~ .mbar,
-  body:has(.cfab) .mbar {
-    margin-right: 58px;
+}
+
+@media (max-width: 360px) {
+  .mbar__label {
+    display: none;
+  }
+  .mbar__num {
+    font-size: 12px;
   }
 }
 

@@ -6,6 +6,7 @@ import {
   unitPrice,
   type ProductCategory,
 } from '../data/products'
+import { IconArrowRight } from './icons'
 import './ProductCard.css'
 
 interface Props {
@@ -25,6 +26,9 @@ export default function ProductCard({ product, index }: Props) {
       className="pcard card card--hover"
       data-reveal="scale"
       style={{ '--reveal-delay': `${index * 70}ms` } as React.CSSProperties}
+      onClick={() => openOrder({ productId: product.id, density, thickness })}
+      role="group"
+      aria-label={t(product.nameKey)}
     >
       <div className="pcard__media">
         <picture>
@@ -67,6 +71,7 @@ export default function ProductCard({ product, index }: Props) {
                     id={`d-${product.id}`}
                     className="select"
                     value={density}
+                    onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setDensity(Number(e.target.value))}
                   >
                     {product.densities.map((d) => (
@@ -89,6 +94,7 @@ export default function ProductCard({ product, index }: Props) {
                     id={`th-${product.id}`}
                     className="select"
                     value={thickness}
+                    onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setThickness(Number(e.target.value))}
                   >
                     {product.thicknesses.map((th) => (
@@ -127,15 +133,14 @@ export default function ProductCard({ product, index }: Props) {
           <button
             type="button"
             className="btn btn--primary pcard__btn"
-            onClick={() =>
-              openOrder({
-                productId: product.id,
-                density,
-                thickness,
-              })
-            }
+            aria-label={`${t('btn.order')} — ${t(product.nameKey)}`}
+            title={t('btn.order')}
+            onClick={(e) => {
+              e.stopPropagation()
+              openOrder({ productId: product.id, density, thickness })
+            }}
           >
-            {t('btn.order')}
+            <IconArrowRight size={16} />
           </button>
         </div>
       </div>

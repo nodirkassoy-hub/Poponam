@@ -4,7 +4,7 @@ import { IconCube, IconFactory, IconPhone } from '../components/icons'
 import './About.css'
 
 export default function About() {
-  const { t, openOrder } = useApp()
+  const { t } = useApp()
 
   const facts = [
     { Icon: IconFactory, k: 'about.f1', d: 'about.f1d' },
@@ -37,8 +37,14 @@ export default function About() {
           </div>
 
           <div className="abt__cta">
-            <button type="button" className="btn btn--primary" onClick={() => openOrder()}>
-              {t('btn.order')}
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() =>
+                document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              {t('hero.cta1')}
             </button>
             <a href={CONTACT.phoneHref} className="btn btn--glass abt__phone">
               <IconPhone size={16} />
