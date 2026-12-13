@@ -3,7 +3,7 @@ import { useApp } from '../app/AppContext'
 import { LANGS, type Lang } from '../i18n/translations'
 import { CONTACT } from '../data/products'
 import Logo from './Logo'
-import { IconClose, IconGlobe, IconMenu, IconMoon, IconPhone, IconSun } from './icons'
+import { IconClose, IconGlobe, IconMenu, IconMoon, IconPhone, IconSun, IconTelegram } from './icons'
 import './Header.css'
 
 const NAV = [
@@ -15,7 +15,7 @@ const NAV = [
 ]
 
 export default function Header() {
-  const { t, lang, setLang, theme, toggleTheme, openOrder } = useApp()
+  const { t, lang, setLang, theme, toggleTheme } = useApp()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
@@ -153,13 +153,10 @@ export default function Header() {
               {theme === 'dark' ? <IconSun /> : <IconMoon />}
             </button>
 
-            <button
-              type="button"
-              className="btn btn--primary btn--sm hdr__cta"
-              onClick={() => openOrder()}
-            >
-              {t('nav.order')}
-            </button>
+            <a href={CONTACT.phoneHref} className="btn btn--primary btn--sm hdr__cta">
+              <IconPhone size={14} />
+              {CONTACT.phone}
+            </a>
 
             <button
               type="button"
@@ -227,19 +224,18 @@ export default function Header() {
           </div>
 
           <div className="mmenu__foot">
-            <button
-              type="button"
-              className="btn btn--primary btn--block"
-              onClick={() => {
-                setMenuOpen(false)
-                openOrder()
-              }}
-            >
-              {t('nav.order')}
-            </button>
-            <a href={CONTACT.phoneHref} className="btn btn--glass btn--block mmenu__phone">
+            <a href={CONTACT.phoneHref} className="btn btn--primary btn--block">
               <IconPhone size={16} />
               {CONTACT.phone}
+            </a>
+            <a
+              href={CONTACT.telegramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--glass btn--block mmenu__phone"
+            >
+              <IconTelegram size={16} />
+              {CONTACT.telegram}
             </a>
           </div>
         </div>

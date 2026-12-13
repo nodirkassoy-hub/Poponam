@@ -9,27 +9,40 @@
   isolation: isolate;
 }
 
-/* ---- Fon: sof CSS (rasm yuklanmaydi, LCP tez, CLS yo'q) ---- */
+/* ---- Fon: zavod surati + qorong'ilashtiruvchi qatlam ---- */
 .hero__bg {
   position: absolute;
   inset: 0;
   z-index: -3;
+  overflow: hidden;
+}
+
+.hero__bg picture,
+.hero__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__bg img {
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background:
-    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(10, 132, 255, 0.16), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 12% 82%, rgba(0, 80, 180, 0.14), transparent 72%),
-    linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 46%, var(--bg) 100%);
+    linear-gradient(96deg, var(--bg) 0%, rgba(5, 6, 8, 0.94) 26%, rgba(5, 6, 8, 0.6) 58%, rgba(5, 6, 8, 0.42) 100%),
+    linear-gradient(to bottom, rgba(5, 6, 8, 0.82) 0%, rgba(5, 6, 8, 0.28) 34%, rgba(5, 6, 8, 0.86) 88%, var(--bg) 100%);
   pointer-events: none;
 }
 
-.hero__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 76px 76px;
-  mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, #000 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, #000 20%, transparent 80%);
+[data-theme='light'] .hero__overlay {
+  background:
+    linear-gradient(96deg, var(--bg) 0%, rgba(245, 247, 250, 0.95) 26%, rgba(245, 247, 250, 0.78) 58%, rgba(233, 240, 248, 0.6) 100%),
+    linear-gradient(to bottom, rgba(245, 247, 250, 0.9) 0%, rgba(245, 247, 250, 0.5) 34%, rgba(245, 247, 250, 0.9) 88%, var(--bg) 100%);
 }
 
 .hero__beam {
@@ -159,58 +172,6 @@
 }
 
 /* Phone link */
-.hero__phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  padding: 8px 18px 8px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--glass-brd);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  transition: all var(--t) var(--ease);
-}
-
-.hero__phone:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.hero__phoneicon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
-  box-shadow: 0 6px 16px -6px var(--blue-glow);
-}
-
-.hero__phonetext {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  line-height: 1.25;
-}
-
-.hero__phonelabel {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  color: var(--text-3);
-}
-
-.hero__phonenum {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
 /* Stats */
 .hero__stats {
   display: flex;
@@ -245,59 +206,94 @@
   text-transform: uppercase;
 }
 
-/* ---- Statik mahsulot vizuali ---- */
-.hero__product {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  animation: heroIn 0.8s var(--ease-out) 0.12s both;
-}
-
-.hero__product picture,
-.hero__product img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__product img {
-  object-fit: cover;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--glass-brd-strong);
-  box-shadow: var(--shadow-lg);
-}
-
-.hero__product::before {
-  content: '';
-  position: absolute;
-  inset: -8% -6%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(10, 132, 255, 0.2), transparent 68%);
-  pointer-events: none;
-}
-
-.hero__chips {
-  position: absolute;
-  bottom: 6px;
-  right: 8px;
-  z-index: 2;
+/* ---- Suzuvchi ma'lumot kartasi ---- */
+.hero__card {
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 320px);
   display: flex;
-  gap: 7px;
-  pointer-events: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: rgba(8, 11, 16, 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-lg);
+  animation: heroIn 0.9s var(--ease-out) 0.2s both;
 }
 
-.hero__chip {
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-2);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid var(--glass-brd);
+[data-theme='light'] .hero__card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: var(--glass-brd-strong);
+}
+
+.hero__cardtag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.hero__cardtitle {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--heading);
+}
+
+.hero__cardmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+.hero__cardmeta span {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] .hero__cardmeta span {
+  background: var(--surface-2);
+  border-color: var(--hairline);
+}
+
+.hero__cardbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+  box-shadow: 0 10px 24px -12px var(--blue-glow);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t) var(--ease);
+}
+
+.hero__cardbtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -12px var(--blue-glow);
+}
+
+@media (max-width: 900px) {
+  .hero__card {
+    display: none;
+  }
 }
 
 /* Scroll cue */
@@ -356,20 +352,16 @@
     justify-content: center;
     margin-inline: auto;
   }
-  .hero__product {
-    order: -1;
-    width: min(100%, 560px);
-    margin-inline: auto;
-    aspect-ratio: 16 / 11;
-  }
 }
 
 /* ============ Mobile ============ */
 @media (max-width: 640px) {
   .hero {
-    min-height: auto;
-    padding-top: calc(var(--header-h) + 14px);
-    padding-bottom: 54px;
+    /* mobilda birinchi ekran to'liq bo'lsin — zavod surati ko'rinsin */
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 40px);
+    padding-bottom: 40px;
+    align-items: center;
   }
   .hero__inner {
     gap: 18px;
@@ -399,19 +391,18 @@
   }
   .hero__cta .btn {
     width: 100%;
-    --btn-h: 50px;
+    --btn-h: 52px;
   }
-  .hero__product {
-    aspect-ratio: 5 / 4;
-    width: 100%;
+  .hero__overlay {
+    background:
+      linear-gradient(to bottom, rgba(5, 6, 8, 0.9) 0%, rgba(5, 6, 8, 0.74) 38%, rgba(5, 6, 8, 0.94) 82%, var(--bg) 100%);
   }
-  .hero__chips {
-    bottom: 4px;
-    right: 4px;
+  [data-theme='light'] .hero__overlay {
+    background:
+      linear-gradient(to bottom, rgba(245, 247, 250, 0.94) 0%, rgba(245, 247, 250, 0.82) 38%, rgba(245, 247, 250, 0.96) 82%, var(--bg) 100%);
   }
-  .hero__chip {
-    font-size: 9.5px;
-    padding: 5px 10px;
+  .hero__bg img {
+    object-position: 52% 42%;
   }
   .hero__stats {
     gap: 0;
@@ -440,7 +431,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__content,
-  .hero__product {
+  .hero__card {
     animation: none;
   }
   .hero__beam,
