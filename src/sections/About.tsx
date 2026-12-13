@@ -49,14 +49,26 @@ export default function About() {
 
         <div className="abt__visual" data-reveal="right">
           <figure className="abt__photo card">
-            <img
-              src="/images/factory-hall.jpg"
-              alt={t('prod.title')}
-              loading="lazy"
-              decoding="async"
-              width={1000}
-              height={667}
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/images/factory-hall-480.avif 480w, /images/factory-hall-960.avif 960w"
+                sizes="(max-width: 900px) 92vw, 520px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/factory-hall-480.webp 480w, /images/factory-hall-960.webp 960w"
+                sizes="(max-width: 900px) 92vw, 520px"
+              />
+              <img
+                src="/images/factory-hall-960.webp"
+                alt={t('prod.title')}
+                loading="lazy"
+                decoding="async"
+                width={960}
+                height={640}
+              />
+            </picture>
           </figure>
 
           <div className="abt__badges">

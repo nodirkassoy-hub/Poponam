@@ -9,34 +9,27 @@
   isolation: isolate;
 }
 
-/* ---- Factory background ---- */
+/* ---- Fon: sof CSS (rasm yuklanmaydi, LCP tez, CLS yo'q) ---- */
 .hero__bg {
   position: absolute;
-  inset: -6% 0 -10% 0;
+  inset: 0;
   z-index: -3;
-  will-change: transform;
+  background:
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(10, 132, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 12% 82%, rgba(0, 80, 180, 0.14), transparent 72%),
+    linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 46%, var(--bg) 100%);
+  pointer-events: none;
 }
 
-.hero__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 55% 55%;
-}
-
-.hero__overlay {
+.hero__bg::after {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(100deg, var(--bg) 6%, rgba(5, 6, 8, 0.86) 42%, rgba(5, 6, 8, 0.52) 100%),
-    linear-gradient(to bottom, rgba(5, 6, 8, 0.72) 0%, transparent 28%, rgba(5, 6, 8, 0.94) 100%);
-}
-
-[data-theme='light'] .hero__overlay {
-  background:
-    linear-gradient(100deg, rgba(245, 247, 250, 0.985) 4%, rgba(245, 247, 250, 0.9) 40%, rgba(230, 238, 248, 0.6) 100%),
-    linear-gradient(to bottom, rgba(245, 247, 250, 0.82) 0%, transparent 30%, var(--bg) 100%);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, #000 20%, transparent 80%);
 }
 
 .hero__beam {
@@ -89,8 +82,7 @@
 @keyframes heroIn {
   from {
     opacity: 0;
-    transform: translateY(26px);
-    filter: blur(8px);
+    transform: translateY(20px);
   }
 }
 
@@ -253,35 +245,35 @@
   text-transform: uppercase;
 }
 
-/* ---- 3D product ---- */
+/* ---- Statik mahsulot vizuali ---- */
 .hero__product {
   position: relative;
-  aspect-ratio: 1 / 0.92;
-  min-height: 340px;
-  animation: heroIn 1s var(--ease-out) 0.16s both;
+  aspect-ratio: 3 / 2;
+  animation: heroIn 0.8s var(--ease-out) 0.12s both;
 }
 
-.hero__glow {
-  position: absolute;
-  inset: 8% 6%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(10, 132, 255, 0.24), transparent 66%);
-  filter: blur(54px);
-  pointer-events: none;
-  animation: glowPulse 7s var(--ease) infinite alternate;
-}
-
-@keyframes glowPulse {
-  to {
-    transform: scale(1.12);
-    opacity: 0.72;
-  }
-}
-
-.hero__viewer {
-  position: relative;
-  z-index: 1;
+.hero__product picture,
+.hero__product img {
+  display: block;
+  width: 100%;
   height: 100%;
+}
+
+.hero__product img {
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-brd-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__product::before {
+  content: '';
+  position: absolute;
+  inset: -8% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.2), transparent 68%);
+  pointer-events: none;
 }
 
 .hero__chips {
@@ -369,19 +361,6 @@
     width: min(100%, 560px);
     margin-inline: auto;
     aspect-ratio: 16 / 11;
-    min-height: 0;
-  }
-  .hero__overlay {
-    background:
-      linear-gradient(to bottom, rgba(5, 6, 8, 0.82) 0%, rgba(5, 6, 8, 0.9) 45%, var(--bg) 100%);
-  }
-  [data-theme='light'] .hero__overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(245, 247, 250, 0.9) 0%,
-      rgba(245, 247, 250, 0.94) 45%,
-      var(--bg) 100%
-    );
   }
 }
 
@@ -464,7 +443,6 @@
   .hero__product {
     animation: none;
   }
-  .hero__glow,
   .hero__beam,
   .hero__dot,
   .hero__scroll svg {

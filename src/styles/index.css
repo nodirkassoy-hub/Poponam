@@ -3,8 +3,6 @@
    Liquid glass + soft UI + premium industrial
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 :root {
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -288,8 +286,8 @@ h4 {
    ============================================================ */
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid var(--glass-brd);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -322,8 +320,6 @@ h4 {
 
 .card {
   background: var(--surface);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
   border: 1px solid var(--glass-brd);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -389,8 +385,6 @@ h4 {
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--glass-brd-strong);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
   box-shadow: var(--shadow-sm);
 }
 
@@ -614,12 +608,9 @@ h4 {
    ============================================================ */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
-  filter: blur(6px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out),
-    filter 0.8s var(--ease-out);
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 [data-reveal='scale'] {
@@ -637,7 +628,6 @@ h4 {
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -654,7 +644,6 @@ h4 {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }
 
@@ -680,57 +669,9 @@ h4 {
   -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 22%, #000 25%, transparent 78%);
 }
 
-.ambient__orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.4;
-  animation: drift 26s var(--ease) infinite alternate;
-}
-
-.ambient__orb--1 {
-  width: 620px;
-  height: 620px;
-  top: -180px;
-  left: -140px;
-  background: radial-gradient(circle, rgba(10, 132, 255, 0.5), transparent 68%);
-}
-
-.ambient__orb--2 {
-  width: 560px;
-  height: 560px;
-  top: 42%;
-  right: -180px;
-  background: radial-gradient(circle, rgba(69, 166, 255, 0.34), transparent 68%);
-  animation-duration: 32s;
-  animation-direction: alternate-reverse;
-}
-
-.ambient__orb--3 {
-  width: 520px;
-  height: 520px;
-  bottom: -180px;
-  left: 28%;
-  background: radial-gradient(circle, rgba(0, 80, 180, 0.34), transparent 68%);
-  animation-duration: 38s;
-}
-
-[data-theme='light'] .ambient__orb {
-  opacity: 0.22;
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(60px, -50px, 0) scale(1.14);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ambient__orb {
-    animation: none;
+  .ambient__grid {
+    opacity: 1;
   }
 }
 
@@ -791,5 +732,37 @@ h4 {
   }
   .section--tight {
     padding-block: 44px;
+  }
+}
+
+/* ============================================================
+   Mobile performance guards
+   Kichik ekranlarda og'ir blur / soya / 3D-tebranishlar o'chiriladi.
+   ============================================================ */
+@media (max-width: 900px) {
+  .pcard__tag,
+  .hero__chip,
+  .hero__badge,
+  .btn--glass,
+  .chip,
+  .icon-btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .card--hover:hover {
+    transform: none;
+  }
+
+  .pcard:hover .pcard__media img {
+    transform: none;
+  }
+}
+
+/* Reduce paint cost of the fixed header on small devices */
+@media (max-width: 640px) {
+  .hdr.is-scrolled {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 }

@@ -1,117 +1,126 @@
 /**
  * PENAPLAST — mahsulot va narx ma'lumotlari.
- * ------------------------------------------------------------------
- * Bu fayl narxlarni tahrirlash uchun yagona manba (single source of truth).
- * Narxni o'zgartirish uchun faqat DENSITY_PRICES ni tahrirlang.
- * Qalinliklarni o'zgartirish uchun THICKNESS_OPTIONS ni tahrirlang.
+ * ==================================================================
+ * YAGONA MANBA (single source of truth). Narxlar biznes tomonidan
+ * tasdiqlangan (2026-12):
+ *
+ *  • OQ PENAPLAST   — zichlikka qarab 1 DONA (1000×2000 mm blok) narxi.
+ *  • QORA PENAPLAST — grafit EPS, narxi oq bilan bir xil.
+ *  • MAYDALANGAN    — granula, 1 kg = $1.
+ *
+ * MUHIM: bu narxlar DONA / KG uchun. Ular hech qachon m³ ga
+ * ko'paytirilmaydi — m³ va dona o'rtasidagi konversiya tasdiqlanmagan.
+ * ==================================================================
  */
 
 export type ProductCategoryId = 'white' | 'black' | 'crushed'
 
-/** Zichlik (kg/m³) -> narx (USD). Tahrirlash uchun shu yerni o'zgartiring. */
-export const DENSITY_PRICES: Record<number, number> = {
+/** Narx birligi — migdor qanday birlikda kiritiladi. */
+export type PriceUnit = 'piece' | 'kg'
+
+/** Zichlik (kg/m³). 24 uchun biznes narxi hali tasdiqlanmagan. */
+export const DENSITY_OPTIONS: readonly number[] = [7, 10, 12, 15, 18, 24]
+
+/**
+ * Zichlik -> 1 dona blok narxi (USD).
+ * Faqat tasdiqlangan qiymatlar. Ro'yxatda yo'q zichlik uchun narx
+ * KO'RSATILMAYDI (priceForDensity null qaytaradi) — soxta narx yo'q.
+ */
+export const DENSITY_PRICES: Readonly<Record<number, number>> = {
   7: 32,
   10: 40,
   12: 50,
-  14: 62,
   15: 67,
-  16: 71,
   18: 79,
-  20: 87,
 }
 
-/** Mavjud zichliklar ro'yxati (tartib bo'yicha). */
-export const DENSITY_OPTIONS: number[] = Object.keys(DENSITY_PRICES)
-  .map(Number)
-  .sort((a, b) => a - b)
+/** Maydalangan penaplast: 1 kg narxi (USD). */
+export const CRUSHED_PRICE_PER_KG = 1
 
-/** Maksimal qalinlik — 60 cm dan oshmasligi kerak. */
+/** Maksimal qalinlik — 60 cm dan oshmaydi. */
 export const MAX_THICKNESS_CM = 60
 
-/** Mavjud qalinliklar (cm). Tahrirlash uchun shu yerni o'zgartiring. */
-export const THICKNESS_OPTIONS: number[] = [1, 2, 3, 5, 10, 15, 20, 30, 40, 50, 60].filter(
-  (t) => t <= MAX_THICKNESS_CM,
-)
+/** Mavjud qalinliklar (cm). */
+export const THICKNESS_OPTIONS: readonly number[] = [1, 2, 3, 5, 10, 15, 20, 30, 40, 50, 60]
 
-/** Standart o'lcham (mm). */
+/** Standart blok o'lchami (mm). */
 export const SHEET_SIZE = { width: 1000, length: 2000 }
 export const SHEET_SIZE_LABEL = `${SHEET_SIZE.width} × ${SHEET_SIZE.length} mm`
 
-export function priceForDensity(density: number): number {
-  return DENSITY_PRICES[density] ?? DENSITY_PRICES[DENSITY_OPTIONS[0]]
+/**
+ * Zichlik uchun dona narxi. Tasdiqlanmagan zichlik uchun `null`.
+ * Hech qachon "eng past zichlik narxi"ga fallback qilmaydi.
+ */
+export function priceForDensity(density: number): number | null {
+  return DENSITY_PRICES[density] ?? null
 }
 
 export function formatPrice(value: number): string {
   return `$${value}`
 }
 
+export function formatPriceOrRequest(value: number | null): string {
+  return value === null ? '—' : formatPrice(value)
+}
+
 export interface ProductCategory {
   id: ProductCategoryId
+  /** WebP/AVIF bazaviy yo'l (480 / 960 variantlari mavjud) */
   image: string
   /** i18n kalitlari */
   nameKey: string
   shortKey: string
   descKey: string
-  /** foydalanish sohalari i18n kalitlari */
   useKeys: string[]
-  densities: number[]
-  thicknesses: number[]
-  /** 3D ko'rgichdagi material rangi */
-  viewerColor: string
-  /** qidiruv uchun qo'shimcha kalit so'zlar */
-  keywords: string[]
+  /** narx birligi: dona yoki kg */
+  priceUnit: PriceUnit
+  /** zichlik tanlash mavjudmi */
+  hasDensity: boolean
+  /** qalinlik tanlash mavjudmi */
+  hasThickness: boolean
+  densities: readonly number[]
+  thicknesses: readonly number[]
 }
 
-export const PRODUCTS: ProductCategory[] = [
+export const PRODUCTS: readonly ProductCategory[] = [
   {
     id: 'white',
-    image: '/images/product-white-eps.jpg',
+    image: '/images/product-white-eps',
     nameKey: 'product.white.name',
     shortKey: 'product.white.short',
     descKey: 'product.white.desc',
     useKeys: ['use.roofFloor', 'use.buildings', 'use.thermal'],
+    priceUnit: 'piece',
+    hasDensity: true,
+    hasThickness: true,
     densities: DENSITY_OPTIONS,
     thicknesses: THICKNESS_OPTIONS,
-    viewerColor: '#f4f5f7',
-    keywords: ['oq', 'white', 'белый', 'eps', 'penaplast', 'пенопласт', 'пеноплast', 'block', 'blok'],
   },
   {
     id: 'black',
-    image: '/images/product-black-eps.jpg',
+    image: '/images/product-black-eps',
     nameKey: 'product.black.name',
     shortKey: 'product.black.short',
     descKey: 'product.black.desc',
     useKeys: ['use.facade', 'use.thermal', 'use.buildings'],
+    priceUnit: 'piece',
+    hasDensity: true,
+    hasThickness: true,
     densities: DENSITY_OPTIONS,
     thicknesses: THICKNESS_OPTIONS,
-    viewerColor: '#2a2d33',
-    keywords: ['qora', 'black', 'чёрный', 'черный', 'grafit', 'graphite', 'eps', 'penaplast'],
   },
   {
     id: 'crushed',
-    image: '/images/product-crushed-eps.jpg',
+    image: '/images/product-crushed-eps',
     nameKey: 'product.crushed.name',
     shortKey: 'product.crushed.short',
     descKey: 'product.crushed.desc',
     useKeys: ['use.lightConcrete', 'use.packaging', 'use.filling'],
-    densities: DENSITY_OPTIONS,
-    thicknesses: THICKNESS_OPTIONS,
-    viewerColor: '#eef0f3',
-    keywords: [
-      'maydalangan',
-      'crushed',
-      'дроблёный',
-      'дробленый',
-      'kroshka',
-      'крошка',
-      'granula',
-      'гранула',
-      'beads',
-      'shariklar',
-      'eps',
-      'penaplast',
-      'пенопласт',
-    ],
+    priceUnit: 'kg',
+    hasDensity: false,
+    hasThickness: false,
+    densities: [],
+    thicknesses: [],
   },
 ]
 
@@ -119,14 +128,65 @@ export function getProduct(id: ProductCategoryId): ProductCategory {
   return PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[0]
 }
 
-/** Zavod aloqa ma'lumotlari — tahrirlanadigan. */
+/**
+ * Mahsulot uchun birlik narxi.
+ * `null` — narx tasdiqlanmagan (soxta raqam ko'rsatilmaydi).
+ */
+export function unitPrice(product: ProductCategory, density: number): number | null {
+  if (product.priceUnit === 'kg') return CRUSHED_PRICE_PER_KG
+  return priceForDensity(density)
+}
+
+export interface PriceBreakdown {
+  /** 1 birlik narxi, null = noma'lum */
+  unit: number | null
+  /** jami, null = hisoblab bo'lmaydi */
+  total: number | null
+  unitLabelKey: 'unit.piece' | 'unit.kg'
+}
+
+/**
+ * Narx hisobi. FAQAT bir xil birlikda ko'paytiradi:
+ * dona × dona narxi, kg × kg narxi. m³ hech qachon dona narxiga
+ * ko'paytirilmaydi.
+ */
+export function computePrice(
+  product: ProductCategory,
+  density: number,
+  quantity: number | null,
+): PriceBreakdown {
+  const unitLabelKey = product.priceUnit === 'kg' ? 'unit.kg' : 'unit.piece'
+  const unit = unitPrice(product, density)
+  if (unit === null) return { unit: null, total: null, unitLabelKey }
+  if (quantity === null || !Number.isFinite(quantity) || quantity <= 0) {
+    return { unit, total: null, unitLabelKey }
+  }
+  const total = Math.round(unit * quantity * 100) / 100
+  return { unit, total, unitLabelKey }
+}
+
+/** Tayyorlangan buyurtma ma'lumotlari (Telegram xabari uchun). */
+export interface OrderPayload {
+  productId: ProductCategoryId
+  productName: string
+  density: number | null
+  thickness: number | null
+  quantity: number
+  unitKey: 'unit.piece' | 'unit.kg'
+  unitPrice: number | null
+  total: number | null
+  comment: string
+}
+
+/** Zavod aloqa ma'lumotlari. */
 export const CONTACT = {
   phone: '+998 99 513 22 22',
   phoneHref: 'tel:+998995132222',
-  telegram: '@penaplast',
-  telegramHref: 'https://t.me/penaplast',
-  /** Quyidagilar hozircha placeholder — haqiqiy ma'lumot bilan almashtiring. */
+  telegram: '@plastcityuz',
+  /** Buyurtma qabul qiluvchi rasmiy akkaunt */
+  telegramHref: 'https://t.me/plastcityuz',
+  telegramUsername: 'plastcityuz',
   email: 'info@penaplast.uz',
   emailHref: 'mailto:info@penaplast.uz',
-  mapEmbedUrl: '', // haqiqiy zavod lokatsiyasi ulanganda shu yerga embed URL qo'yiladi
+  mapEmbedUrl: '',
 }
