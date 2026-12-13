@@ -9,7 +9,7 @@ export const LANGS: { id: Lang; label: string; short: string }[] = [
 type Dict = Record<string, string>
 
 const uz: Dict = {
-  'brand.sub': 'PENAPLAST ZAVODI',
+  'brand.sub': 'PLAST CITY ZAVODI',
 
   'nav.home': 'Bosh sahifa',
   'nav.products': 'Mahsulotlar',
@@ -171,7 +171,7 @@ const uz: Dict = {
 }
 
 const ru: Dict = {
-  'brand.sub': 'PENAPLAST ZAVODI',
+  'brand.sub': 'PLAST CITY ZAVODI',
 
   'nav.home': 'Главная',
   'nav.products': 'Продукция',
@@ -333,7 +333,7 @@ const ru: Dict = {
 }
 
 const en: Dict = {
-  'brand.sub': 'PENAPLAST ZAVODI',
+  'brand.sub': 'PLAST CITY ZAVODI',
 
   'nav.home': 'Home',
   'nav.products': 'Products',
