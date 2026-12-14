@@ -110,12 +110,15 @@ function formatNumber(v: number): string {
 }
 
 /**
- * t.me havolasi. `?text=` query param Telegram tomonidan qo'llab-quvvatlanadi
- * va suhbat ochilganda xabar matni tayyor turadi.
+ * Buyurtma qabul qiluvchi bot bilan suhbat havolasi.
+ *
+ * MUHIM: bot havolasida `?text=` ISHLAMAYDI — Telegram bot uchun kiritish
+ * maydoni o'rniga "Start" tugmasini ko'rsatadi va matn yo'qoladi. Shuning
+ * uchun buyurtma matni nusxalanadi (clipboard) va foydalanuvchi uni botga
+ * qo'yib yuboradi. Bu yerda faqat toza bot havolasi qaytadi.
  */
-export function telegramOrderUrl(order: OrderPayload, lang: Lang = 'uz'): string {
-  const text = buildOrderMessage(order, lang)
-  return `https://t.me/${CONTACT.telegramUsername}?text=${encodeURIComponent(text)}`
+export function telegramOrderUrl(_order?: OrderPayload, _lang: Lang = 'uz'): string {
+  return CONTACT.telegramHref
 }
 
 /** Akkauntning oddiy havolasi (fallback). */
@@ -130,6 +133,8 @@ export const TELEGRAM_PROFILE_URL = CONTACT.telegramHref
  * popup bloklaydi. Shuning uchun bu funksiya async emas.
  */
 export function openTelegramOrder(order: OrderPayload, lang: Lang = 'uz'): boolean {
+  // Bot suhbatini ochishdan oldin matnni almashish buferiga nusxalaymiz
+  copyText(buildOrderMessage(order, lang))
   const url = telegramOrderUrl(order, lang)
   try {
     const win = window.open(url, '_blank', 'noopener,noreferrer')
@@ -144,4 +149,42 @@ export function openTelegramOrder(order: OrderPayload, lang: Lang = 'uz'): boole
   } catch {
     return false
   }
+}
+
+/**
+ * Matnni almashish buferiga nusxalash.
+ * 1) Zamonaviy Clipboard API (https) — rad etsa, 2) eski textarea usuli.
+ * `onFail` — ikkalasi ham ishlamasa chaqiriladi (matnni belgilash uchun).
+ * Qaytaradi: true — nusxalash boshlandi deb hisoblaymiz.
+ */
+export function copyText(text: string, onFail?: () => void): boolean {
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.top = '-1000px'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      ta.setSelectionRange(0, text.length)
+      const ok = document.execCommand('copy')
+      document.body.removeChild(ta)
+      if (!ok) onFail?.()
+    } catch {
+      onFail?.()
+    }
+  }
+
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(undefined, legacy)
+      return true
+    }
+  } catch {
+    /* pastdagi usulga o'tamiz */
+  }
+  legacy()
+  return true
 }
