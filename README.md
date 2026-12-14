@@ -3,7 +3,8 @@
 EPS penaplast ishlab chiqarish zavodining rasmiy veb-sayti.
 
 **Tel:** [+998 99 513 22 22](tel:+998995132222)
-**Telegram (buyurtmalar):** [@plastcityuz](https://t.me/plastcityuz)
+**Telegram bot (buyurtmalar):** [@plastcity_bot](https://t.me/plastcity_bot)
+**Menejer (jonli aloqa):** [@plastcityuz](https://t.me/plastcityuz)
 
 ---
 
@@ -49,15 +50,31 @@ export const CRUSHED_PRICE_PER_KG = 1
   (kartalar, forma, Telegram xabari) avtomatik yangilanadi.
 - Qalinlik narxga ta'sir qilmaydi (faqat spetsifikatsiya).
 
-## Buyurtma → Telegram
+## Buyurtma → Telegram bot
 
-Sayt backend'siz ishlaydi: `SO‘ROV YUBORISH` bosilganda Telegram
-`@plastcityuz` suhbati ochiladi va xabar matni oldindan to'ldiriladi
-(foydalanuvchi faqat **Send** tugmasini bosadi). Yuborilgani haqida yolg'on
-"muvaffaqiyatli" xabari ko'rsatilmaydi.
+Buyurtmalar **@plastcity_bot** orqali qabul qilinadi.
+
+**Muhim texnik cheklov:** Telegram bot havolasida `?text=` ISHLAMAYDI — bot uchun
+kiritish maydoni o'rniga «Start» tugmasi ko'rsatiladi va matn yo'qoladi
+(https://core.telegram.org/api/links). Shuning uchun sayt:
+
+1. buyurtma matnini tayyorlaydi va **almashish buferiga nusxalaydi**;
+2. matnni ekranda ko'rsatadi (qo'lda ko'chirish uchun ham);
+3. `https://t.me/plastcity_bot` ni ochadi — foydalanuvchi «Start» bosib,
+   matnni qo'yib yuboradi.
+
+Clipboard API bo'lmasa/rad etsa — `document.execCommand('copy')` zaxira usuli
+ishlaydi; u ham bo'lmasa matn avtomatik belgilanadi va tugma
+«Matnni belgilang» deb ko'rsatadi (yolg'on «nusxalandi» yo'q).
+
+Menejer bilan jonli suhbat: `CONTACT.telegramManager` — `@plastcityuz`.
 
 Xabar shakli: `src/lib/telegram.ts` → `buildOrderMessage()`.
-Telegram username: `CONTACT.telegramUsername` (products.ts).
+Bot username: `CONTACT.telegramUsername` (products.ts).
+
+To'liq avtomatik yuborish (foydalanuvchi hech narsa bosmasligi) uchun server
+tomonda Bot API integratsiyasi kerak — u holda sayt buyurtmani to'g'ridan-to'g'ri
+botga yuboradi.
 
 ---
 

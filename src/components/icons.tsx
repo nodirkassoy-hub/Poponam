@@ -144,3 +144,9 @@ export const IconCheck = ({ size = 18, className }: IconProps) => (
   </svg>
 )
 
+export const IconCopy = ({ size = 16, className }: IconProps) => (
+  <svg {...base(size)} className={className} aria-hidden="true">
+    <rect x="8.6" y="8.6" width="11.6" height="11.6" rx="2.4" />
+    <path d="M15.4 5.6a2.4 2.4 0 0 0-2.4-2.4H5.8a2.4 2.4 0 0 0-2.4 2.4v7.2a2.4 2.4 0 0 0 2.4 2.4" />
+  </svg>
+)

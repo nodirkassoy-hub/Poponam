@@ -30,7 +30,7 @@ export default function MobileBar() {
         className="mbar__tg"
         aria-label={`Telegram ${CONTACT.telegram}`}
       >
-        <span className="mbar__tgname">Telegram</span>
+        <span className="mbar__tgname">{t('order.orderBot')}</span>
         <span className="mbar__handle">{CONTACT.telegram}</span>
       </a>
     </div>

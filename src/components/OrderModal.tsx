@@ -13,9 +13,9 @@ import {
   type ProductCategoryId,
 } from '../data/products'
 import { formatQty, isPositive, parseDecimal, sanitizeNumericInput } from '../lib/forms'
-import { openTelegramOrder, telegramOrderUrl } from '../lib/telegram'
+import { buildOrderMessage, copyText, openTelegramOrder } from '../lib/telegram'
 import Modal from './Modal'
-import { IconCheck, IconPhone, IconTelegram } from './icons'
+import { IconCheck, IconCopy, IconPhone, IconTelegram } from './icons'
 import './OrderModal.css'
 
 const DRAFT_KEY = 'penaplast-order-draft-v1'
@@ -84,6 +84,8 @@ function OrderForm({ prefill }: { prefill: { productId: ProductCategoryId; densi
   const [errors, setErrors] = useState<Errors>({})
   const [phase, setPhase] = useState<'idle' | 'preparing' | 'ready'>('idle')
   const [sentOrder, setSentOrder] = useState<OrderPayload | null>(null)
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
+  const textRef = useRef<HTMLTextAreaElement>(null)
   const timerRef = useRef<number | undefined>(undefined)
   const draftTimer = useRef<number | undefined>(undefined)
 
@@ -197,8 +199,24 @@ function OrderForm({ prefill }: { prefill: { productId: ProductCategoryId; densi
   // ---------- Tayyor holat ----------
   if (sentOrder) {
     const ready = phase === 'ready'
-    const sentUrl = telegramOrderUrl(sentOrder, lang)
+    const sentUrl = CONTACT.telegramHref
     const shownUnit = sentOrder.unitKey === 'unit.kg' ? units.kg : units.piece
+    const message = buildOrderMessage(sentOrder, lang)
+
+    const selectMessage = () => {
+      // nusxalab bo'lmadi — matnni belgilaymiz, foydalanuvchi qo'lda ko'chiradi
+      if (textRef.current) {
+        textRef.current.focus()
+        textRef.current.select()
+      }
+      setCopied('fail')
+    }
+
+    const doCopy = () => {
+      copyText(message, selectMessage)
+      setCopied((prev) => (prev === 'fail' ? 'fail' : 'ok'))
+      window.setTimeout(() => setCopied((prev) => (prev === 'ok' ? null : prev)), 2200)
+    }
 
     return (
       <div className="ordr ordr--done">
@@ -239,23 +257,51 @@ function OrderForm({ prefill }: { prefill: { productId: ProductCategoryId; densi
           </div>
         </div>
 
-        {ready && (
-          <div className="ordr__hint">
-            <IconTelegram size={15} />
-            <span>{t('order.sentHint')}</span>
+        {/* Botga yuboriladigan tayyor matn */}
+        <div className="ordr__msg">
+          <div className="ordr__msghead">
+            <span>{t('order.copyTitle')}</span>
+            <button
+              type="button"
+              className={`ordr__copy ${copied === 'fail' ? 'is-fail' : ''}`}
+              onClick={doCopy}
+            >
+              {copied === 'ok' ? <IconCheck size={13} /> : <IconCopy size={13} />}
+              {copied === 'ok'
+                ? t('order.copied')
+                : copied === 'fail'
+                  ? t('order.copyManual')
+                  : t('order.copy')}
+            </button>
           </div>
-        )}
+          <textarea
+            ref={textRef}
+            className="ordr__msgtext"
+            value={message}
+            readOnly
+            rows={7}
+            aria-label={t('order.copyTitle')}
+          />
+        </div>
+
+        <ol className="ordr__steps3">
+          <li>{t('order.step1')}</li>
+          <li>{t('order.step2')}</li>
+          <li>{t('order.step3')}</li>
+        </ol>
+
+        <a
+          href={sentUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn--primary btn--block btn--lg"
+          onClick={() => copyText(message, selectMessage)}
+        >
+          <IconTelegram size={17} />
+          {t('order.openBot')}
+        </a>
 
         <div className="ordr__doneacts">
-          <a
-            href={sentUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn--primary btn--block btn--lg"
-          >
-            <IconTelegram size={17} />
-            {t('order.openTelegram')}
-          </a>
           <div className="ordr__doneacts-row">
             <button
               type="button"
@@ -267,11 +313,20 @@ function OrderForm({ prefill }: { prefill: { productId: ProductCategoryId; densi
             >
               {t('order.again')}
             </button>
-            <a href={CONTACT.phoneHref} className="btn btn--glass">
-              <IconPhone size={15} />
-              {CONTACT.phone}
+            <a
+              href={CONTACT.telegramManagerHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--glass"
+            >
+              <IconTelegram size={15} />
+              {CONTACT.telegramManager}
             </a>
           </div>
+          <a href={CONTACT.phoneHref} className="btn btn--ghost btn--block">
+            <IconPhone size={15} />
+            {CONTACT.phone}
+          </a>
         </div>
       </div>
     )

@@ -182,10 +182,19 @@ export interface OrderPayload {
 export const CONTACT = {
   phone: '+998 99 513 22 22',
   phoneHref: 'tel:+998995132222',
-  telegram: '@plastcityuz',
-  /** Buyurtma qabul qiluvchi rasmiy akkaunt */
-  telegramHref: 'https://t.me/plastcityuz',
-  telegramUsername: 'plastcityuz',
+  /**
+   * Buyurtmalar BOT orqali qabul qilinadi.
+   * Bot bilan suhbatda xabar oldindan to'ldirib bo'lmaydi (Telegram bot
+   * havolasida ?text= ishlamaydi) — shuning uchun buyurtma matni nusxalanadi,
+   * foydalanuvchi botga o'tib "Start" bosib, matnni qo'yib yuboradi.
+   */
+  telegram: '@plastcity_bot',
+  telegramHref: 'https://t.me/plastcity_bot',
+  telegramUsername: 'plastcity_bot',
+  telegramIsBot: true,
+  /** Zaxira: menejer bilan jonli aloqa (bot ishlamasa) */
+  telegramManager: '@plastcityuz',
+  telegramManagerHref: 'https://t.me/plastcityuz',
   email: 'info@penaplast.uz',
   emailHref: 'mailto:info@penaplast.uz',
   mapEmbedUrl: '',
